@@ -8,21 +8,13 @@ terraform {
   }
 }
 
-provider "digitalocean" {
-  token = "TF_TOKEN_DIGITALOCEAN"
-}
-
-# Create a new Web Droplet in the nyc2 region
+# Create a new Web Droplet in the nyc1 region
 resource "digitalocean_droplet" "serverApp" {
   image   = droplet_image
   name    = var.droplet_name
   region  = var.droplet_region
   size    = var.droplet_size
   ssh_keys = [data.digitalocean_ssh_key.ssh-key.id]
-}
-
-data "digitalocean_ssh_key" "ssh-key" {
-  name = var.droplet_ssh_key_name
 }
 
 resource "digitalocean_firewall" "web" {
@@ -42,8 +34,4 @@ resource "digitalocean_firewall" "web" {
     destination_addresses = ["0.0.0.0/0", "::/0"]
   }
 
-}
-
-output "droplet_ip" {
-  value = digitalocean_droplet.serverApp.ipv4_address
 }
